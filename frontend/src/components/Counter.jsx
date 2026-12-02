@@ -25,26 +25,19 @@ const Counter = () => {
     }
 
     return (
-        <div>
-            <h2>Count: {count}</h2>
+        <section className="counter-card">
+            <h2>Counter</h2>
+            <p className="counter-value" role="status">Count: {count}</p>
             {negativeMessage}
 
-            <button onClick={increment}>
-                Increment
-            </button>
+            <div className="counter-actions">
+                <button type="button" onClick={increment}>Increment</button>
+                <button type="button" onClick={decrement}>Decrement</button>
+                <button type="button" onClick={reset}>Reset</button>
+                <button type="button" onClick={increaseOnThree}>+3</button>
+            </div>
 
-            <button onClick={decrement}>
-                Decrement
-            </button>
-
-            <button onClick={reset}>
-                Reset
-            </button>
-
-            <button onClick={increaseOnThree}>
-                +3
-            </button>
-        </div>
+        </section>
     );
 }
 

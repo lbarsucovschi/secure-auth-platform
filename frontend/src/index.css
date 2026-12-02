@@ -95,6 +95,204 @@ p {
   margin: 0;
 }
 
+.registration-page {
+  --registration-surface: light-dark(#fff, #1d1e26);
+  --registration-input: light-dark(#f8f7fb, #17181f);
+  --registration-outline: light-dark(#ccc8d5, #545565);
+  --registration-primary: light-dark(#5b34c9, #c2adff);
+  --registration-on-primary: light-dark(#fff, #211443);
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  text-align: left;
+}
+
+.registration-page header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px clamp(16px, 5vw, 48px);
+  border-bottom: 1px solid var(--border);
+}
+
+.registration-page h1 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: normal;
+}
+
+.registration-page header button {
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.registration-page main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 420px) minmax(0, 260px);
+  align-items: start;
+  place-content: center;
+  gap: 20px;
+  padding: clamp(24px, 6vh, 64px) 16px;
+
+  @media (max-width: 680px) {
+    grid-template-columns: minmax(0, 420px);
+  }
+}
+
+.registration-page footer {
+  padding: 16px;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.registration-form,
+.counter-card {
+  box-sizing: border-box;
+  padding: clamp(20px, 5vw, 32px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--registration-surface);
+  box-shadow: var(--shadow);
+  font-size: 0.875rem;
+}
+
+.counter-card {
+  padding: 20px;
+}
+
+.counter-value {
+  margin-top: 12px;
+  color: var(--text-h);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.counter-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.counter-actions button {
+  min-height: 44px;
+  padding: 6px;
+  border: 1px solid var(--registration-outline);
+  border-radius: 8px;
+  background: var(--registration-input);
+  color: var(--text-h);
+  font: inherit;
+  cursor: pointer;
+}
+
+.counter-actions button:hover {
+  border-color: var(--registration-primary);
+}
+
+.registration-form h2 {
+  margin-bottom: 24px;
+  font-size: 1.5rem;
+  font-weight: 650;
+}
+
+.registration-form > div + div {
+  margin-top: 16px;
+}
+
+.registration-form label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.registration-form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--registration-outline);
+  border-radius: 8px;
+  background: var(--registration-input);
+  color: var(--text-h);
+  font: inherit;
+  font-size: 16px;
+}
+
+.registration-form input[aria-invalid="true"] {
+  border-color: light-dark(#a61b1b, #ff9e9e);
+}
+
+.registration-form :focus-visible,
+.counter-actions :focus-visible {
+  outline: 2px solid var(--registration-primary);
+  outline-offset: 2px;
+}
+
+.registration-password {
+  position: relative;
+}
+
+.registration-password input {
+  padding-inline-end: 72px;
+}
+
+.registration-password button {
+  position: absolute;
+  inset-block: 4px;
+  inset-inline-end: 6px;
+  padding-inline: 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--registration-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.registration-form [type="submit"] {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 24px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--registration-primary);
+  color: var(--registration-on-primary);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.registration-form [type="submit"]:hover {
+  filter: brightness(1.08);
+}
+
+#register-password-hint,
+.register-form-error {
+  margin-top: 6px;
+}
+
+.register-form-error {
+  color: light-dark(#a61b1b, #ff9e9e);
+}
+
+.register-form-success {
+  margin-top: 12px;
+  color: light-dark(#176438, #8ce7ae);
+}
+
 code,
 .counter {
   font-family: var(--mono);
